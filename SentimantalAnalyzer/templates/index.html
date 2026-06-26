@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🤖 AI Sentiment Analyzer</h1>
+
+        <p class="subtitle">
+            Analyze the emotion behind your text instantly.
+        </p>
+
+        <form method="POST">
+
+            <textarea
+                name="text"
+                placeholder="Type your sentence here..."
+                required></textarea>
+
+            <button type="submit">
+                Analyze Sentiment
+            </button>
+
+        </form>
+
+        {% if sentiment %}
+
+        <div class="result">
+
+            <h2>{{ sentiment }}</h2>
+
+            <div class="score">
+
+                Polarity Score
+
+                <strong>{{ polarity }}</strong>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width: {{ ((polarity+1)/2*100)|round }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
